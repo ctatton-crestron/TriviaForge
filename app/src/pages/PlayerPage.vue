@@ -37,7 +37,7 @@
       </div>
 
       <!-- Left/Top: Question Display -->
-      <div class="question-area">
+      <div class="question-area" :class="{ 'question-active': questionDisplaying }">
         <!-- End-of-Game Results Podium (v5.6.0) -->
         <GameResults
           v-if="quizResultsData && !questionDisplaying"
@@ -1728,6 +1728,12 @@ const verifyAuthToken = async () => {
   justify-content: center;
   min-width: 0;
   box-sizing: border-box;
+}
+
+/* The container grows with a long player list; keep a live question at the top
+   instead of vertically centred in that tall area */
+.question-area.question-active {
+  align-items: flex-start;
 }
 
 /* Quiz Complete screen (v5.6.0) */
